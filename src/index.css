@@ -5,11 +5,23 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --bg: #0b0f14;
+    --bg2: #0f1520;
+    --bg3: #141e2c;
+    --border: #1c2d3f;
+    --border2: #243648;
+    --blue: #4a9eff;
+    --blue-dim: #2d6bcc;
+    --blue-glow: rgba(74, 158, 255, 0.12);
+    --text: #b8cfe0;
+    --text-dim: #5e7c96;
+    --text-mid: #7a9ab8;
+    --text-bright: #e8f2ff;
   }
 
   body {
-    background-color: #07080c;
-    color: #e2e8f0;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
@@ -18,8 +30,8 @@
   h2,
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   code,
@@ -29,34 +41,62 @@
   }
 
   :focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid var(--blue);
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .surface-card {
-    background: linear-gradient(180deg, rgba(21, 25, 36, 0.72) 0%, rgba(13, 16, 24, 0.88) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: var(--bg2);
+    border: 1px solid var(--border);
+  }
+
+  .surface-card-nested {
+    background-color: var(--bg3);
+    border: 1px solid var(--border);
   }
 
   .surface-card-hover {
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.22s ease, transform 0.2s ease, background-color 0.22s ease;
   }
 
   .surface-card-hover:hover {
-    border-color: rgba(96, 165, 250, 0.32);
-    box-shadow: 0 12px 36px -16px rgba(59, 130, 246, 0.22);
+    border-color: var(--border2);
+    transform: translateY(-2px);
   }
 
   .section-container {
-    @apply mx-auto max-w-6xl px-5 sm:px-8;
+    @apply mx-auto max-w-[1160px] px-5 sm:px-8;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-[#4a9eff] inline-flex items-center gap-2.5;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background-color: var(--blue);
   }
 
   .pill-badge {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-300;
+    @apply inline-flex items-center gap-1.5 rounded border border-[#1c2d3f] bg-[#141e2c] px-2.5 py-1 font-mono text-[11px] font-medium text-[#7a9ab8] transition-colors;
+  }
+
+  /* Devansh-inspired Skill Pill with crisp hover illumination */
+  .skill-pill {
+    @apply inline-flex items-center gap-1.5 rounded border border-[#1c2d3f] bg-[#141e2c] px-3 py-1.5 font-mono text-xs text-[#7a9ab8] transition-all duration-150 cursor-default select-none;
+  }
+
+  .skill-pill:hover,
+  .skill-pill:focus-visible {
+    background-color: rgba(74, 158, 255, 0.12);
+    border-color: rgba(74, 158, 255, 0.42);
+    color: #4a9eff;
+    transform: translateY(-1px);
   }
 }
 
@@ -67,19 +107,18 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080c;
+  background: #0b0f14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e2433;
+  background: #1c2d3f;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2f384f;
+  background: #243648;
 }
 
-/* Print styles for Resume view */
 @media print {
   body {
     background: #ffffff !important;

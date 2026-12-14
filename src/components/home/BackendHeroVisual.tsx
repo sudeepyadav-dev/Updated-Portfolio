@@ -1,50 +1,45 @@
 import { useState } from 'react';
-import { Braces, CheckCircle2, Database, Layers, Lock, Radio, Server } from 'lucide-react';
+import { Braces, Terminal } from 'lucide-react';
 
-type InspectorTab = 'topology' | 'code';
+type InspectorTab = 'architecture' | 'code';
 
 export function BackendHeroVisual() {
-  const [activeTab, setActiveTab] = useState<InspectorTab>('topology');
+  const [activeTab, setActiveTab] = useState<InspectorTab>('architecture');
 
   return (
-    <div className="surface-card relative overflow-hidden rounded-xl border border-white/[0.09] shadow-2xl shadow-black/50">
-      {/* Subtle top accent line */}
+    <div className="surface-card relative overflow-hidden rounded-[10px]">
+      {/* Crisp top hairline gradient */}
       <div
         aria-hidden="true"
-        className="h-[1px] w-full bg-gradient-to-r from-transparent via-blue-400/60 to-violet-400/60"
+        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#4a9eff] to-transparent"
       />
 
-      {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#0b0d13]/90 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-          <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-400/80" />
-          <span className="ml-2 font-mono text-xs text-slate-400">
-            c3-backend-topology.spec
-          </span>
-        </div>
+      {/* Top Bar */}
+      <div className="flex items-center justify-between border-b border-[#1c2d3f] px-5 py-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#5e7c96]">
+          // c3 hrms — microservices &amp; outbox flow
+        </span>
 
-        <div className="flex rounded-md border border-white/10 bg-white/[0.03] p-0.5">
+        <div className="flex gap-1 rounded border border-[#1c2d3f] bg-[#0b0f14] p-0.5">
           <button
             type="button"
-            onClick={() => setActiveTab('topology')}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] transition-colors ${
-              activeTab === 'topology'
-                ? 'bg-blue-500/20 text-blue-300'
-                : 'text-slate-400 hover:text-slate-200'
+            onClick={() => setActiveTab('architecture')}
+            className={`inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[10.5px] transition-colors ${
+              activeTab === 'architecture'
+                ? 'bg-[#4a9eff]/15 text-[#4a9eff]'
+                : 'text-[#5e7c96] hover:text-[#b8cfe0]'
             }`}
           >
-            <Layers className="h-3 w-3" aria-hidden="true" />
-            Topology
+            <Terminal className="h-3 w-3" aria-hidden="true" />
+            Flow
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('code')}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] transition-colors ${
+            className={`inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[10.5px] transition-colors ${
               activeTab === 'code'
-                ? 'bg-violet-500/20 text-violet-300'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#4a9eff]/15 text-[#4a9eff]'
+                : 'text-[#5e7c96] hover:text-[#b8cfe0]'
             }`}
           >
             <Braces className="h-3 w-3" aria-hidden="true" />
@@ -53,97 +48,82 @@ export function BackendHeroVisual() {
         </div>
       </div>
 
-      {activeTab === 'topology' ? (
-        <div className="space-y-4 p-5">
-          {/* Request Edge */}
-          <div className="flex items-center justify-between rounded-lg border border-blue-500/25 bg-blue-500/[0.07] px-3.5 py-2.5">
-            <div className="flex items-center gap-2.5">
-              <Lock className="h-4 w-4 text-blue-400" aria-hidden="true" />
-              <div>
-                <p className="font-mono text-xs font-semibold text-white">Spring Cloud Gateway</p>
-                <p className="text-[11px] text-slate-400">JWT Filter · Eureka Route Resolution</p>
-              </div>
-            </div>
-            <span className="rounded border border-blue-400/30 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] text-blue-300">
-              EDGE
-            </span>
+      {activeTab === 'architecture' ? (
+        <div className="p-5 sm:p-6">
+          <div className="overflow-x-auto font-mono text-[11.5px] leading-[1.6]">
+            <pre className="text-[#7a9ab8]">
+              <span className="text-[#5e7c96]">  edge &amp; identity{'\n'}</span>
+              <span className="text-[#e8f2ff]">  [Angular / Client]</span>
+              <span className="text-[#243648]"> ──► </span>
+              <span className="text-[#4a9eff]">[Spring Cloud Gateway]</span>
+              <span className="text-[#3ddc84]"> ← JWT + RBAC{'\n'}</span>
+              <span className="text-[#243648]">                                  │{'\n'}</span>
+              <span className="text-[#243648]">          ┌───────────────────────┼───────────────────────┐{'\n'}</span>
+              <span className="text-[#243648]">          ▼                       ▼                       ▼{'\n'}</span>
+              <span className="text-[#e8f2ff]">   [Auth Service]          [Leave Service]        [Worklist Svc]{'\n'}</span>
+              <span className="text-[#5e7c96]">    LDAP · S2S Token       Policy · Scheduler      Task Routing{'\n'}</span>
+              <span className="text-[#243648]">                                  │{'\n'}</span>
+              <span className="text-[#243648]">                                  ▼{'\n'}</span>
+              <span className="text-[#e8f2ff]">                      [SQL Server + Outbox]</span>
+              <span className="text-[#f0a500]"> ← single ACID TX{'\n'}</span>
+              <span className="text-[#243648]">                                  │{'\n'}</span>
+              <span className="text-[#243648]">                                  ▼{'\n'}</span>
+              <span className="text-[#e8f2ff]">   [Redis Cache]</span>
+              <span className="text-[#243648]"> ◄──► </span>
+              <span className="text-[#4a9eff]">[Apache Kafka Bus]</span>
+              <span className="text-[#243648]"> ──► </span>
+              <span className="text-[#e8f2ff]">[Event Consumers]</span>
+            </pre>
           </div>
 
-          {/* Service Grid */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-3">
-              <div className="flex items-center gap-2 text-violet-300">
-                <Server className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold">Auth Service</span>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-                LDAP Bind · RBAC · Service-to-Service Tokens
+          {/* 2x2 Verified Stack Capabilities (No Fake Latency Metrics) */}
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="surface-card-nested rounded-md px-4 py-3">
+              <p className="font-display text-base font-bold text-[#4a9eff]">Java 8 / 17 / 21</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#5e7c96]">
+                Spring Boot · Security · JPA
               </p>
             </div>
-
-            <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-3">
-              <div className="flex items-center gap-2 text-blue-300">
-                <Server className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold">Leave &amp; Worklist</span>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-                Policy Validation · Auto-Reject Scheduler
+            <div className="surface-card-nested rounded-md px-4 py-3">
+              <p className="font-display text-base font-bold text-[#4a9eff]">Outbox + Kafka</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#5e7c96]">
+                Event-Driven Consistency
               </p>
             </div>
-          </div>
-
-          {/* Persistence + Messaging */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/[0.05] p-3">
-              <div className="flex items-center gap-2 text-emerald-300">
-                <Database className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold">SQL Server + Outbox</span>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-                ACID State + Event Table in Single TX
+            <div className="surface-card-nested rounded-md px-4 py-3">
+              <p className="font-display text-base font-bold text-[#e8f2ff]">JWT + LDAP</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#5e7c96]">
+                Gateway &amp; S2S Auth
               </p>
             </div>
-
-            <div className="rounded-lg border border-violet-500/20 bg-violet-500/[0.06] p-3">
-              <div className="flex items-center gap-2 text-violet-300">
-                <Radio className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold">Apache Kafka + Redis</span>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
-                Async Event Bus · Low-Latency Cache
+            <div className="surface-card-nested rounded-md px-4 py-3">
+              <p className="font-display text-base font-bold text-[#e8f2ff]">SQL + Redis</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#5e7c96]">
+                SQL Server · PostgreSQL
               </p>
             </div>
-          </div>
-
-          {/* Footer metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3 font-mono text-[11px] text-slate-400">
-            <span className="inline-flex items-center gap-1.5 text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Pattern: Transactional Outbox
-            </span>
-            <span>OpenFeign · Zipkin · Docker</span>
           </div>
         </div>
       ) : (
-        <div className="p-4 sm:p-5">
-          <pre className="overflow-x-auto font-mono text-[11.5px] leading-relaxed text-slate-300">
+        <div className="bg-[#070b10] p-5">
+          <pre className="overflow-x-auto font-mono text-[11.5px] leading-relaxed text-[#7ecfff]">
             <code>
-              <span className="text-violet-400">@Service</span>
+              <span className="text-[#5e7c96]">// LeaveDecisionService.java — Atomic State + Outbox</span>
               {'\n'}
-              <span className="text-blue-400">public class</span>{' '}
-              <span className="text-slate-100">LeaveDecisionService</span> {'{\n\n'}
-              {'  '}<span className="text-violet-400">@Transactional</span>
+              <span className="text-[#ff79c6]">@Service</span>
               {'\n'}
-              {'  '}<span className="text-blue-400">public</span> LeaveResponse{' '}
-              <span className="text-blue-300">applyLeave</span>(LeaveRequestCmd cmd) {'{\n'}
-              {'    '}policyValidator.verify(cmd.employeeId(), cmd.range());{'\n'}
-              {'    '}<span className="text-blue-400">var</span> saved = leaveRepo.save(LeaveEntity.from(cmd));{'\n\n'}
-              {'    '}<span className="text-slate-500">// Atomic Outbox row prevents dual-write loss</span>
+              <span className="text-[#ff79c6]">public class</span>{' '}
+              <span className="text-[#e8f2ff]">LeaveDecisionService</span> {'{\n\n'}
+              {'  '}<span className="text-[#ff79c6]">@Transactional</span>
               {'\n'}
-              {'    '}outboxRepo.save(OutboxEvent.of({'\n'}
-              {'      '}<span className="text-emerald-300">"leave.submitted"</span>, saved.getId(), saved.toPayload(){'\n'}
+              {'  '}<span className="text-[#ff79c6]">public</span> LeaveResponse{' '}
+              <span className="text-[#3ddc84]">applyLeave</span>(LeaveRequestCmd cmd) {'{\n'}
+              {'    '}policyValidator.<span className="text-[#3ddc84]">verify</span>(cmd.employeeId(), cmd.range());{'\n'}
+              {'    '}<span className="text-[#ff79c6]">var</span> saved = leaveRepo.<span className="text-[#3ddc84]">save</span>(LeaveEntity.<span className="text-[#3ddc84]">from</span>(cmd));{'\n\n'}
+              {'    '}outboxRepo.<span className="text-[#3ddc84]">save</span>(OutboxEvent.<span className="text-[#3ddc84]">of</span>({'\n'}
+              {'      '}<span className="text-[#f1fa8c]">"leave.submitted"</span>, saved.getId(), saved.toPayload(){'\n'}
               {'    '}));{'\n'}
-              {'    '}<span className="text-blue-400">return</span> LeaveResponse.from(saved);{'\n'}
+              {'    '}<span className="text-[#ff79c6]">return</span> LeaveResponse.<span className="text-[#3ddc84]">from</span>(saved);{'\n'}
               {'  }'}{'\n'}
               {'}'}
             </code>

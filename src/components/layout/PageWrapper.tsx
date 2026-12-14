@@ -27,7 +27,7 @@ export function PageWrapper({ title, description, children }: PageWrapperProps) 
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
       animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: 'easeOut' }}
-      className="min-h-[calc(100vh-14rem)] pb-20 pt-10 sm:pt-14"
+      className="min-h-[calc(100vh-14rem)] pb-20 pt-8 sm:pt-12"
     >
       {children}
     </motion.main>

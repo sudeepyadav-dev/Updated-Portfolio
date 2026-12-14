@@ -6,58 +6,57 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print border-t border-white/[0.08] bg-[#07080c]">
-      <div className="section-container py-12">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Identity */}
-          <div className="space-y-3">
-            <p className="font-display text-base font-semibold text-white">{profileConfig.name}</p>
-            <p className="text-sm text-slate-400">{profileConfig.title}</p>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+    <footer className="no-print border-t border-[#1c2d3f] bg-[#0b0f14]">
+      <div className="section-container py-10">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div className="space-y-2.5">
+            <p className="font-display text-base font-semibold text-[#e8f2ff]">
+              {profileConfig.name}
+            </p>
+            <p className="text-sm text-[#7a9ab8]">{profileConfig.title}</p>
+            <div className="flex items-center gap-2 text-xs text-[#5e7c96]">
+              <MapPin className="h-3.5 w-3.5 text-[#4a9eff]" aria-hidden="true" />
               <span>{profileConfig.location}</span>
             </div>
           </div>
 
-          {/* Navigation */}
-          <div className="grid grid-cols-2 gap-2 text-sm">
-            <Link to="/about" className="text-slate-400 hover:text-white transition-colors">
+          <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+            <Link to="/about" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
               About Me
             </Link>
-            <Link to="/skills" className="text-slate-400 hover:text-white transition-colors">
-              Technical Skills
+            <Link to="/skills" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
+              Skills
             </Link>
-            <Link to="/experience" className="text-slate-400 hover:text-white transition-colors">
+            <Link to="/experience" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
               Experience
             </Link>
-            <Link to="/projects" className="text-slate-400 hover:text-white transition-colors">
-              Featured Projects
+            <Link to="/projects" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
+              Projects
             </Link>
-            <Link to="/architecture" className="text-slate-400 hover:text-white transition-colors">
-              System Architecture
+            <Link to="/architecture" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
+              Architecture
             </Link>
-            <Link to="/education" className="text-slate-400 hover:text-white transition-colors">
+            <Link to="/education" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
               Education
             </Link>
-            <Link to="/profiles" className="text-slate-400 hover:text-white transition-colors">
+            <Link to="/profiles" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
               GitHub &amp; Profiles
             </Link>
-            <Link to="/contact" className="text-slate-400 hover:text-white transition-colors">
+            <Link to="/contact" className="text-[#5e7c96] hover:text-[#4a9eff] transition-colors">
               Contact
             </Link>
           </div>
 
-          {/* External Links */}
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5e7c96]">
               Developer Profiles
             </p>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href={profileConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded border border-[#1c2d3f] bg-[#0f1520] px-3 py-1.5 font-mono text-xs text-[#7a9ab8] transition-colors hover:border-[#4a9eff]/45 hover:text-[#4a9eff]"
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" />
                 GitHub
@@ -69,7 +68,7 @@ export function Footer() {
                   href={profileConfig.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/40 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#1c2d3f] bg-[#0f1520] px-3 py-1.5 font-mono text-xs text-[#7a9ab8] transition-colors hover:border-[#4a9eff]/45 hover:text-[#4a9eff]"
                 >
                   <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                   LinkedIn
@@ -78,7 +77,7 @@ export function Footer() {
               ) : (
                 <Link
                   to="/profiles"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-white/15 bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-violet-400/40 hover:text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded border border-dashed border-[#243648] bg-[#0f1520] px-3 py-1.5 font-mono text-xs text-[#5e7c96] transition-colors hover:border-[#4a9eff]/45 hover:text-[#b8cfe0]"
                   title={profileConfig.linkedinPlaceholderNote}
                 >
                   <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,7 +87,7 @@ export function Footer() {
 
               <a
                 href={`mailto:${profileConfig.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded border border-[#1c2d3f] bg-[#0f1520] px-3 py-1.5 font-mono text-xs text-[#7a9ab8] transition-colors hover:border-[#4a9eff]/45 hover:text-[#4a9eff]"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 Email
@@ -97,13 +96,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#1c2d3f] pt-5 font-mono text-[11px] text-[#5e7c96] sm:flex-row sm:items-center">
           <p>
-            © {year} {profileConfig.name}. Built with React, TypeScript &amp; Tailwind CSS.
+            {profileConfig.name} · {profileConfig.title} · {year}
           </p>
-          <p className="font-mono text-[11px] text-slate-500">
-            Java · Spring Boot · Microservices · Event-Driven Systems
-          </p>
+          <p>Java · Spring Boot · Microservices · Kafka · SQL Server</p>
         </div>
       </div>
     </footer>

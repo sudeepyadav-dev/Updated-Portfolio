@@ -20,7 +20,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-[#07080c] text-slate-100">
+        <div className="flex min-h-screen flex-col bg-[#0b0f14] text-[#b8cfe0]">
           <Navbar />
           <div className="flex-1">
             <Routes>
