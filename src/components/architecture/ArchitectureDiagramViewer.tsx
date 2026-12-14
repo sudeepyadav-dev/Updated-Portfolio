@@ -74,7 +74,7 @@ export function ArchitectureDiagramViewer({ diagram }: ArchitectureDiagramViewer
   const selectedNode = nodeMap.get(selectedNodeId) ?? diagram.nodes[0];
 
   return (
-    <div className="surface-card rounded-xl p-5 sm:p-7">
+    <div className="surface-card w-full min-w-0 rounded-xl p-5 sm:p-7">
       {/* Diagram Header */}
       <div className="mb-6 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 lg:flex-row lg:items-center">
         <div>

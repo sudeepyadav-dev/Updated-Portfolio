@@ -237,7 +237,7 @@ export function ContactPage() {
                     value={values.name}
                     onChange={(e) => setValues({ ...values, name: e.target.value })}
                     placeholder="Recruiter / Engineering Manager"
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none sm:text-sm"
                   />
                   {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
                 </div>
@@ -252,7 +252,7 @@ export function ContactPage() {
                     value={values.email}
                     onChange={(e) => setValues({ ...values, email: e.target.value })}
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none sm:text-sm"
                   />
                   {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
                 </div>
@@ -268,7 +268,7 @@ export function ContactPage() {
                   value={values.subject}
                   onChange={(e) => setValues({ ...values, subject: e.target.value })}
                   placeholder="Java Backend Engineer Opportunity"
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none sm:text-sm"
                 />
                 {errors.subject && <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>}
               </div>
@@ -283,7 +283,7 @@ export function ContactPage() {
                   value={values.message}
                   onChange={(e) => setValues({ ...values, message: e.target.value })}
                   placeholder="Share role details, team context, or technical questions..."
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080a10] px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-blue-500/60 focus:outline-none sm:text-sm"
                 />
                 {errors.message && <p className="mt-1 text-xs text-rose-400">{errors.message}</p>}
               </div>

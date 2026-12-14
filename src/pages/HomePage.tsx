@@ -39,40 +39,43 @@ export function HomePage() {
         />
 
         <div className="section-container relative py-12 sm:py-16 lg:py-20">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
             {/* Left Column */}
-            <div className="space-y-6 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2">
                 {profileConfig.availability.isAvailable && (
-                  <span className="section-eyebrow">{profileConfig.availability.label}</span>
+                  <span className="section-eyebrow break-words leading-relaxed">
+                    {profileConfig.availability.label}
+                  </span>
                 )}
               </div>
 
               {/* Portrait + Display Title */}
-              <div className="flex items-center gap-4 sm:gap-5">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-[#4a9eff]/45 shadow-lg shadow-black/50 sm:h-24 sm:w-24">
+              <div className="flex items-center gap-3.5 sm:gap-5">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#4a9eff]/45 shadow-lg shadow-black/50 sm:h-24 sm:w-24">
                   <img
                     src={profileConfig.avatarUrl}
                     alt={`${profileConfig.name} — ${profileConfig.title}`}
                     className="h-full w-full scale-[1.04] object-cover object-top"
                   />
                 </div>
-                <div>
-                  <p className="font-mono text-xs text-[#7a9ab8]">
-                    {profileConfig.name} ·{' '}
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[11px] text-[#7a9ab8] sm:text-xs">
+                    <span>{profileConfig.name}</span>
+                    <span aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1 text-[#5e7c96]">
-                      <MapPin className="h-3 w-3 text-[#4a9eff]" aria-hidden="true" />
+                      <MapPin className="h-3 w-3 shrink-0 text-[#4a9eff]" aria-hidden="true" />
                       {profileConfig.location}
                     </span>
                   </p>
-                  <h1 className="mt-1 font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#e8f2ff] sm:text-5xl">
+                  <h1 className="mt-1 font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#e8f2ff] sm:text-5xl">
                     Backend{' '}
                     <span className="block text-[#4a9eff]">Java Engineer</span>
                   </h1>
                 </div>
               </div>
 
-              <p className="max-w-xl text-[15px] leading-[1.75] text-[#7a9ab8]">
+              <p className="max-w-xl text-sm leading-[1.7] text-[#7a9ab8] sm:text-[15px] sm:leading-[1.75]">
                 {profileConfig.headlineIntro}
               </p>
 
@@ -159,7 +162,7 @@ export function HomePage() {
             </div>
 
             {/* Right Column — Crisp System Architecture Panel */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <BackendHeroVisual />
             </div>
           </div>
@@ -279,12 +282,12 @@ export function HomePage() {
                 key={project.id}
                 className="surface-card surface-card-hover overflow-hidden rounded-lg"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
                   <button
                     type="button"
                     onClick={() => setExpandedSlug(isOpen ? null : project.slug)}
                     aria-expanded={isOpen}
-                    className="flex flex-1 flex-col items-start gap-1.5 text-left"
+                    className="flex min-w-0 flex-1 flex-col items-start gap-1.5 text-left"
                   >
                     <span className="rounded border border-[#4a9eff]/25 bg-[#4a9eff]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4a9eff]">
                       {project.category}
@@ -370,7 +373,7 @@ export function HomePage() {
       <section className="section-container pb-16 sm:pb-20">
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Architecture Blueprints */}
-          <div className="surface-card rounded-lg p-6 lg:col-span-7">
+          <div className="surface-card min-w-0 rounded-lg p-5 sm:p-6 lg:col-span-7">
             <div className="flex items-center justify-between gap-2 border-b border-[#1c2d3f] pb-4">
               <div>
                 <p className="section-eyebrow">System Design</p>
@@ -403,7 +406,7 @@ export function HomePage() {
           </div>
 
           {/* Education Snapshot */}
-          <div className="surface-card rounded-lg p-6 lg:col-span-5">
+          <div className="surface-card min-w-0 rounded-lg p-5 sm:p-6 lg:col-span-5">
             <div className="flex items-center justify-between gap-2 border-b border-[#1c2d3f] pb-4">
               <div>
                 <p className="section-eyebrow">Academics</p>

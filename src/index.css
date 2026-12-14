@@ -19,11 +19,13 @@
     --text-bright: #e8f2ff;
   }
 
+  html,
   body {
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   h1,

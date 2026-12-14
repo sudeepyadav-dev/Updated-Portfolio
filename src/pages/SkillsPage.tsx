@@ -82,7 +82,7 @@ export function SkillsPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter skills (e.g. Kafka, JWT)..."
               aria-label="Filter technical skills"
-              className="w-full rounded border border-[#1c2d3f] bg-[#0f1520] py-2 pl-9 pr-3 font-mono text-xs text-[#e8f2ff] placeholder:text-[#5e7c96] focus:border-[#4a9eff]/60 focus:outline-none"
+              className="w-full rounded border border-[#1c2d3f] bg-[#0f1520] py-2 pl-9 pr-3 font-mono text-base text-[#e8f2ff] placeholder:text-[#5e7c96] focus:border-[#4a9eff]/60 focus:outline-none sm:text-xs"
             />
           </div>
         </div>

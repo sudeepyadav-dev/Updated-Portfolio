@@ -233,7 +233,7 @@ export function ProjectDetailPage() {
                       >
                         {api.method}
                       </span>
-                      <code className="font-mono text-xs text-slate-100 sm:text-sm">
+                      <code className="break-all font-mono text-xs text-slate-100 sm:text-sm">
                         {api.path}
                       </code>
                     </div>

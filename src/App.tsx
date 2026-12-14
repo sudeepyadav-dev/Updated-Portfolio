@@ -20,9 +20,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <div className="flex min-h-screen flex-col bg-[#0b0f14] text-[#b8cfe0]">
+        <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#0b0f14] text-[#b8cfe0]">
           <Navbar />
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />

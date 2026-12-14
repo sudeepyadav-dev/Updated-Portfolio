@@ -26,12 +26,12 @@ export function SkillsGrid({ categories }: SkillsGridProps) {
         const activeSkill = hoveredByCategory[category.id] ?? null;
 
         return (
-          <Reveal key={category.id} delay={idx * 0.04}>
+          <Reveal key={category.id} delay={idx * 0.04} className="min-w-0">
             <section
               onMouseLeave={() =>
                 setHoveredByCategory((prev) => ({ ...prev, [category.id]: null }))
               }
-              className="surface-card surface-card-hover flex h-full flex-col justify-between rounded-lg p-6"
+              className="surface-card surface-card-hover flex h-full min-w-0 flex-col justify-between rounded-lg p-5 sm:p-6"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-2">
@@ -48,13 +48,19 @@ export function SkillsGrid({ categories }: SkillsGridProps) {
                       <button
                         key={skill.name}
                         type="button"
+                        onClick={() =>
+                          setHoveredByCategory((prev) => ({
+                            ...prev,
+                            [category.id]: prev[category.id]?.name === skill.name ? null : skill,
+                          }))
+                        }
                         onMouseEnter={() =>
                           setHoveredByCategory((prev) => ({ ...prev, [category.id]: skill }))
                         }
                         onFocus={() =>
                           setHoveredByCategory((prev) => ({ ...prev, [category.id]: skill }))
                         }
-                        className={`skill-pill ${
+                        className={`skill-pill text-left ${
                           isFocused
                             ? '!border-[#4a9eff]/45 !bg-[#4a9eff]/15 !text-[#4a9eff]'
                             : ''

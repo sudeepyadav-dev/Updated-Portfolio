@@ -12,8 +12,8 @@ export function ExperienceCards({ items, compact = false }: ExperienceCardsProps
   return (
     <div className="flex flex-col gap-6">
       {items.map((item, idx) => (
-        <Reveal key={item.id} delay={idx * 0.05}>
-          <article className="surface-card surface-card-hover overflow-hidden rounded-lg">
+        <Reveal key={item.id} delay={idx * 0.05} className="min-w-0">
+          <article className="surface-card surface-card-hover min-w-0 overflow-hidden rounded-lg">
             {/* Top Header Bar */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1c2d3f] px-6 py-5 sm:px-7">
               <div>
@@ -41,7 +41,7 @@ export function ExperienceCards({ items, compact = false }: ExperienceCardsProps
               <p className="text-sm leading-relaxed text-[#b8cfe0]">{item.summary}</p>
 
               <div className={`grid gap-4 ${compact ? 'lg:grid-cols-2' : 'lg:grid-cols-2'}`}>
-                <div className="surface-card-nested rounded-md p-4 sm:p-5">
+                <div className="surface-card-nested min-w-0 rounded-md p-4 sm:p-5">
                   <p className="mb-3 font-mono text-xs font-bold text-[#e8f2ff]">
                     ⚙ Backend Responsibilities
                   </p>
@@ -65,7 +65,7 @@ export function ExperienceCards({ items, compact = false }: ExperienceCardsProps
                   </ul>
                 </div>
 
-                <div className="surface-card-nested rounded-md p-4 sm:p-5">
+                <div className="surface-card-nested min-w-0 rounded-md p-4 sm:p-5">
                   <p className="mb-3 font-mono text-xs font-bold text-[#3ddc84]">
                     ✓ Key Contributions
                   </p>
