@@ -31,8 +31,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project for GitHub Pages
-        run: npm run build -- --mode gh-pages
+      - name: Determine Pages base path
+        id: base
+        run: |
+          REPO_NAME="${{ github.event.repository.name }}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            echo "path=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build project
+        run: npx tsc -b && npx vite build --base=${{ steps.base.outputs.path }}
 
       - name: Add SPA 404 fallback for GitHub Pages
         run: cp dist/index.html dist/404.html
