@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = {
   title: 'Backend Engineer | Java & Microservices',
   headlineIntro:
     'I build scalable backend systems and enterprise applications using Java, Spring Boot, and Microservices. My focus is on designing reliable APIs, distributed systems, event-driven architectures, and maintainable backend solutions.',
-  avatarUrl: '/images/sudeep-profile.jpg',
+  avatarUrl: `${import.meta.env.BASE_URL}images/sudeep-profile.jpg`,
   email: 'sudeepy451@gmail.com',
   location: 'Kolkata, India',
   // Engineering tenure from 2023 graduation through present (3+ years).

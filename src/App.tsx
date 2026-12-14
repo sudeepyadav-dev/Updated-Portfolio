@@ -19,7 +19,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <div className="flex min-h-screen flex-col bg-[#0b0f14] text-[#b8cfe0]">
           <Navbar />
           <div className="flex-1">
